@@ -30,7 +30,7 @@ Todas as alterações seguem **[docs/REGRAS-DE-QUALIDADE.md](docs/REGRAS-DE-QUAL
 - Ícones dentro de botões com tamanho definido (antes podiam aparecer desproporcionados).
 
 **29/09/2026 — site público (`site/`)**
-- R2.1/R5.1: uma só ação principal na entrada («Marcar por e-mail» desde 21/10/2026; antes «Marcar pelo WhatsApp»); o resto em contorno.
+- R2.1/R5.1: uma só ação principal na entrada («Marcar por e-mail», para hello@mrcleanwolf.com desde 19/11/2026; antes «Marcar pelo WhatsApp»); o resto em contorno.
 - R2.2/R4.2: produtos em 4 grupos; acessórios (21) divididos em 4 subgrupos com título.
 - E1.3: calculadora de diluição com teclado decimal e Enter a fechar o teclado; E3.5 mensagem de erro em linguagem corrente.
 - E2.1/E2.2/E2.4: margens seguras, testado a 375 × 667 e 1280 × 800 sem deslocamento horizontal; toques ≥ 44 px.
@@ -48,7 +48,7 @@ Todas as alterações seguem **[docs/REGRAS-DE-QUALIDADE.md](docs/REGRAS-DE-QUAL
 
 **21/10/2026 — número errado retirado (site e `site/m/`)**
 - O número +351 296 486 681 estava errado e foi retirado de todo o site, por decisão do dono: botão do cabeçalho, ações principais, lista de contactos, dados estruturados, página da marcação e notas do calendário. Não voltar a usá-lo.
-- R2.1/R5.1: as duas ações principais passam a «Marcar por e-mail» (mrcleanwolfservices@gmail.com); o site fica sem telefone até o dono indicar outro.
+- R2.1/R5.1: as duas ações principais passam a «Marcar por e-mail» (hello@mrcleanwolf.com desde 19/11/2026); o site fica sem telefone até o dono indicar outro.
 - E2.2: verificado a 375 × 667 e 1280 × 800, sem deslocamento horizontal nem erros na consola.
 
 **20/10/2026 — permissões explícitas na base de dados (aviso Supabase de 30/10/2026)**
@@ -100,6 +100,11 @@ Todas as alterações seguem **[docs/REGRAS-DE-QUALIDADE.md](docs/REGRAS-DE-QUAL
 - Trazido do trabalho local do Codex de 26/10/2026 (stash no Mac), por decisão do dono: E3.5 na área de cliente — falha de rede ao pedir ou verificar o código de acesso mostra mensagem clara e mantém o campo (cache `cw-cliente-v10`); E3.5 na app iOS — a sincronização do calendário conta só as marcações gravadas e indica as que falharam; `supabase/social.sql` com `pg_net` no esquema `extensions` (coerente com a migração de 22/10/2026). O resto desse trabalho (RPC `docs_mutate_item`) fica substituído pela solução integrada.
 - Cache `cw-gestao-v23`; compilação iOS 8 (inclui a alteração ao calendário).
 - Produção a 02/11/2026: PR #2 e #3 integrados em `main` (GitHub Pages publicado); `sheet-sync` publicada (versão 4, `verify_jwt` desligado como antes; sem sessão responde 403); compilação iOS 8 feita no Xcode a partir de `main` (sem erros; o aviso habitual da biblioteca Capacitor) e instalada no iPhone. O `stash` do Mac mantém-se intacto.
+
+**19/11/2026 — contactos do site**
+- E-mail do negócio passa a **hello@mrcleanwolf.com** em todo o site (ações principais «Marcar por e-mail», lista de contactos, dados estruturados), na página da marcação `site/m/` (nota e texto do evento do calendário) e na política de privacidade; o endereço mrcleanwolfservices@gmail.com deixa de ser usado.
+- Número de telefone retirado da política de privacidade, por decisão do dono; o site continua sem telefone.
+- E2.2: verificado a 375 × 667 e 1280 × 800, sem deslocamento horizontal nem erros na consola.
 
 ## 4. Última auditoria (E4/E5) — 29/09/2026
 - 20/10/2026, avisos de segurança do Supabase: além dos intencionais (funções *SECURITY DEFINER* do link de dados e `is_admin`; `social_privado` sem regras), havia dois pendentes de decisão, resolvidos a 22/10/2026 — extensão `pg_net` movida para `extensions`; proteção contra palavras-passe divulgadas aceite como não aplicável (plano gratuito, entrada só por código).
