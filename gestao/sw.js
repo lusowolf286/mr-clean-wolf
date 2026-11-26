@@ -1,5 +1,5 @@
 /* Mr Clean Wolf — funcionamento sem rede (gestao) */
-const V = "cw-gestao-v23";
+const V = "cw-gestao-v24";
 const SHELL = [
   "./",
   "./index.html",

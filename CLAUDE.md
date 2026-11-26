@@ -106,6 +106,12 @@ Todas as alterações seguem **[docs/REGRAS-DE-QUALIDADE.md](docs/REGRAS-DE-QUAL
 - Número de telefone retirado da política de privacidade, por decisão do dono; o site continua sem telefone.
 - E2.2: verificado a 375 × 667 e 1280 × 800, sem deslocamento horizontal nem erros na consola.
 
+**26/11/2026 — crítica de design da gestão (prioridades 1 a 3)**
+- R5/L13: na ficha de serviço, os serviços, a categoria e o estado escolhidos têm contorno cobre de 2 px; os serviços e o estado mostram também «✓». O estado escolhido deixa de depender só da cor.
+- E2/L13 (WCAG 1.4.11): tokens `--line3` (`#88827A`, contorno de controlos ≥ 3:1 sobre fundo, cartão e campo) e `--line3s` (`#44484E`, etiquetas decorativas). Campos, botões, pesquisa, filtros, seletor do ano, sino, calendário de dias e grelha de serviços passam a usar `--line3` (antes 1,55:1). Barras «Compras» do gráfico do Resumo com `--chart-b` `#D9465D` (antes 2,78:1, agora 3,4:1). Títulos de grupo do menu lateral com `--muted` (antes 3,3:1).
+- R5.1: o vermelho fica reservado à ação principal e aos alertas — contadores do menu (Agenda, Mais, menu lateral) passam a cinzento neutro (o do sino mantém-se); categorias A–M passam a neutras com letra dourada.
+- Verificado a 375 × 812 com dados fictícios locais (sem ligação à produção). Cache `cw-gestao-v24`; compilação iOS 9 (cópia sincronizada; alterações do `cap sync` ao `Package.swift` e aos *podspecs* repostas por não fazerem parte desta alteração).
+
 ## 4. Última auditoria (E4/E5) — 29/09/2026
 - 20/10/2026, avisos de segurança do Supabase: além dos intencionais (funções *SECURITY DEFINER* do link de dados e `is_admin`; `social_privado` sem regras), havia dois pendentes de decisão, resolvidos a 22/10/2026 — extensão `pg_net` movida para `extensions`; proteção contra palavras-passe divulgadas aceite como não aplicável (plano gratuito, entrada só por código).
 - 31/10/2026 (E4): política de palavras-passe reforçada por precaução (mínimo 8 caracteres, letras e algarismos — *Authentication → Email*); não afeta a entrada por código. Tarefa agendada semanal «Vigilância de fugas de palavras-passe» (segundas, 08:52): alertas de fuga no Gmail, abusos de `/otp`, `/verify`, `/token` nos registos de autenticação e avisos de segurança novos.
