@@ -113,6 +113,13 @@ Todas as alterações seguem **[docs/REGRAS-DE-QUALIDADE.md](docs/REGRAS-DE-QUAL
 - Verificado a 375 × 812 com dados fictícios locais (sem ligação à produção). Cache `cw-gestao-v24`; compilação iOS 9 (cópia sincronizada; alterações do `cap sync` ao `Package.swift` e aos *podspecs* repostas por não fazerem parte desta alteração).
 - Produção a 29/11/2026: integrado em `main` (GitHub Pages serve `cw-gestao-v24`); compilação iOS 9 feita com `xcodebuild` a partir de `main` (sem erros; o aviso habitual da biblioteca Capacitor, `WKProcessPool` obsoleto), instalada no iPhone e aberta.
 
+**14/12/2026 — consolidação, dependências e passagem para o Codex**
+- Dependências: `@supabase/supabase-js` 2.117.2 → 2.120.0 (CDN em `gestao/`, `cliente/`, `d/` e nos `sw.js`; cópia embutida na app iOS); `jspdf` 2.5.1 → 4.2.1 (CDN em `gestao/` e `gestao/sw.js`; cópia embutida); Capacitor 7.6.9 → 7.6.11 (última da versão 7). Capacitor 8/9 fica por fazer no Mac, com o Xcode (ver `docs/HANDOFF-CODEX.md`, 6.2); os 3 avisos do `npm audit` (`tar`, `glob`, `minimatch`) são só do `@capacitor/cli` 7, não entram na app e desaparecem com a versão 8.
+- E3/R3: verificado com o Playwright — gestão, área de cliente, link de dados e cópia iOS abrem sem erros na consola; orçamento PDF gerado com o jsPDF 4 (acentos, logótipo PNG, linhas e retângulos).
+- Cache `cw-gestao-v25`, `cw-cliente-v11`; compilação iOS 10 (cópia sincronizada; compilação ainda não feita no Xcode).
+- `AGENTS.md` versionado (ponto de entrada do Codex, aponta para este ficheiro); `docs/HANDOFF-CODEX.md` com o estado, o mapa, as dependências e os próximos passos; revisões cruzadas de 26/10/2026 guardadas em `docs/revisoes/` (já resolvidas a 31/10 e 02/11).
+- Branches remotas `correcoes-ai009`, `correcoes-revisao-ai004`, `links-curtos` e `melhorias-codex-26out` já integradas em `main`; ficam por apagar, a pedido do dono.
+
 ## 4. Última auditoria (E4/E5) — 29/09/2026
 - 20/10/2026, avisos de segurança do Supabase: além dos intencionais (funções *SECURITY DEFINER* do link de dados e `is_admin`; `social_privado` sem regras), havia dois pendentes de decisão, resolvidos a 22/10/2026 — extensão `pg_net` movida para `extensions`; proteção contra palavras-passe divulgadas aceite como não aplicável (plano gratuito, entrada só por código).
 - 31/10/2026 (E4): política de palavras-passe reforçada por precaução (mínimo 8 caracteres, letras e algarismos — *Authentication → Email*); não afeta a entrada por código. Tarefa agendada semanal «Vigilância de fugas de palavras-passe» (segundas, 08:52): alertas de fuga no Gmail, abusos de `/otp`, `/verify`, `/token` nos registos de autenticação e avisos de segurança novos.

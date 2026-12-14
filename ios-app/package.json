@@ -7,12 +7,12 @@
     "sync": "node build-www.mjs && npx cap sync ios"
   },
   "dependencies": {
-    "@capacitor/cli": "^7.6.9",
-    "@capacitor/core": "^7.6.9",
-    "@capacitor/ios": "^7.6.9"
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/ios": "^7.6.11"
   },
   "devDependencies": {
-    "@supabase/supabase-js": "^2.117.2",
-    "jspdf": "^2.5.1"
+    "@supabase/supabase-js": "^2.120.0",
+    "jspdf": "^4.2.1"
   }
 }
