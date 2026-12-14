@@ -116,7 +116,7 @@ Todas as alterações seguem **[docs/REGRAS-DE-QUALIDADE.md](docs/REGRAS-DE-QUAL
 **14/12/2026 — consolidação, dependências e passagem para o Codex**
 - Dependências: `@supabase/supabase-js` 2.117.2 → 2.120.0 (CDN em `gestao/`, `cliente/`, `d/` e nos `sw.js`; cópia embutida na app iOS); `jspdf` 2.5.1 → 4.2.1 (CDN em `gestao/` e `gestao/sw.js`; cópia embutida); Capacitor 7.6.9 → 7.6.11 (última da versão 7). Capacitor 8/9 fica por fazer no Mac, com o Xcode (ver `docs/HANDOFF-CODEX.md`, 6.2); os 3 avisos do `npm audit` (`tar`, `glob`, `minimatch`) são só do `@capacitor/cli` 7, não entram na app e desaparecem com a versão 8.
 - E3/R3: verificado com o Playwright — gestão, área de cliente, link de dados e cópia iOS abrem sem erros na consola; orçamento PDF gerado com o jsPDF 4 (acentos, logótipo PNG, linhas e retângulos).
-- Cache `cw-gestao-v25`, `cw-cliente-v11`; compilação iOS 10 (cópia sincronizada; compilação ainda não feita no Xcode).
+- Cache `cw-gestao-v25`, `cw-cliente-v11`; compilação iOS 10 (cópia sincronizada). Compilação 10 feita no Mac com `xcodebuild` para iPhone a 14/12/2026 (sem erros; o aviso habitual `WKProcessPool`), ainda por instalar; `Package.resolved` e *podspecs* em 7.6.11; Supabase CLI 3.6.0 no Mac.
 - `AGENTS.md` versionado (ponto de entrada do Codex, aponta para este ficheiro); `docs/HANDOFF-CODEX.md` com o estado, o mapa, as dependências e os próximos passos; revisões cruzadas de 26/10/2026 guardadas em `docs/revisoes/` (já resolvidas a 31/10 e 02/11).
 - Branches remotas `correcoes-ai009`, `correcoes-revisao-ai004`, `links-curtos` e `melhorias-codex-26out` já integradas em `main`; ficam por apagar, a pedido do dono.
 

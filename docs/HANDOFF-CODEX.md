@@ -51,7 +51,7 @@ Documento de continuidade. Estado de `main` depois da consolidação de 14/12/20
 | Pacote Swift `capacitor-swift-pm` | `ios-app/ios/App/CapApp-SPM/Package.swift` | `from: "7.0.0"` | sem alteração | Gerido pelo `cap sync`; o Xcode resolve a última 7.x |
 
 - Cache `cw-gestao-v25`, `cw-cliente-v11`; compilação iOS **10** (`CURRENT_PROJECT_VERSION`). Cópia embutida (`ios-app/ios/App/App/public`) já sincronizada.
-- **Compilação 10 ainda não feita nem instalada no iPhone** (o Mac só estava acessível por ficheiros). É o primeiro passo da secção 6.
+- **Compilação 10 feita no Mac a 14/12/2026** (`xcodebuild … -destination 'generic/platform=iOS' build`: BUILD SUCCEEDED, só o aviso habitual `WKProcessPool`), com o pacote Swift resolvido em 7.6.11 (`Package.resolved`, *podspecs*). **Ainda não instalada no iPhone** — primeiro passo da secção 6. Supabase CLI no Mac: 3.6.0.
 - `npm audit` em `ios-app/`: ficam 3 avisos (`tar` alto; `glob`, `minimatch` moderados), todos dependências do `@capacitor/cli` 7 — ferramenta de compilação no Mac, não entram na app. Desaparecem com o Capacitor 8 (`tar ^8.0.2`).
 - Verificado com o Playwright: `gestao/`, `cliente/`, `d/` e a cópia iOS abrem sem erros na consola com as novas bibliotecas; o PDF é gerado (`application/pdf`).
 
